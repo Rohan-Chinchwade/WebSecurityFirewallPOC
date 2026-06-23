@@ -1,0 +1,6 @@
+# bannedsitelist  ->  /etc/e2guardian/lists/bannedsitelist
+# One domain per line. Subdomains are matched automatically.
+facebook.com
+tiktok.com
+reddit.com
+gambling-example.com

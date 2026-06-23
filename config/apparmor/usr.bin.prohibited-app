@@ -1,0 +1,26 @@
+# usr.bin.prohibited-app  ->  /etc/apparmor.d/usr.bin.prohibited-app
+# -----------------------------------------------------------------------------
+# Complementary, application-specific deny enforced by the kernel LSM.
+# Use AppArmor when you want fine-grained control of an app that IS allowed to
+# run but must be confined, or to hard-deny execution of a specific binary.
+#
+# This example confines the Transmission torrent client: it may not execute,
+# and even if launched it cannot read user documents or open the network.
+#
+# Switch between modes:
+#   sudo aa-complain /etc/apparmor.d/usr.bin.prohibited-app   # TEST MODE (log only)
+#   sudo aa-enforce  /etc/apparmor.d/usr.bin.prohibited-app   # ENFORCE
+# -----------------------------------------------------------------------------
+#include <tunables/global>
+
+/usr/bin/transmission-gtk flags=(complain) {
+  #include <abstractions/base>
+
+  # Deny execution outright (audit -> shows up in the test report).
+  audit deny /usr/bin/transmission-gtk mrwklx,
+
+  # Belt and braces: no network, no access to user data.
+  audit deny network,
+  audit deny /home/** rwklx,
+  audit deny /media/** rwklx,
+}

@@ -1,0 +1,14 @@
+# filtergroupslist  ->  /etc/e2guardian/lists/filtergroupslist
+# -----------------------------------------------------------------------------
+# Maps an authenticated username (from Squid/PAM) to a filter group number.
+#   filter1 = restricted (e2guardianf1.conf)
+#   filter2 = standard   (e2guardianf2.conf)
+#   filter3 = testmode   (e2guardianf3.conf)
+# Format:  username=filterN
+# -----------------------------------------------------------------------------
+intern.alice=filter1
+intern.bob=filter1
+staff.carol=filter2
+staff.dave=filter2
+pilot.erin=filter3
+# Anyone not listed falls through to the default group (1 = most restrictive).

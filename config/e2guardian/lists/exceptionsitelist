@@ -1,0 +1,7 @@
+# exceptionsitelist  ->  /etc/e2guardian/lists/exceptionsitelist
+# ALLOW-LIST: these domains bypass all filtering (always permitted).
+# Useful to build a strict "deny everything except these" posture by pairing
+# this with a catch-all '**' entry in bannedsitelist.
+company-intranet.local
+docs.python.org
+ubuntu.com

@@ -1,0 +1,27 @@
+# 40-denylist.rules  ->  /etc/fapolicyd/rules.d/40-denylist.rules
+# -----------------------------------------------------------------------------
+# Application Control - DENY-LIST model (explicit blocks).
+# Requirement: "block prohibited (Deny-List) applications from being launched".
+#
+# Lower number than 50-allowlist so these explicit denies are evaluated FIRST
+# and therefore win, even though the binaries are trusted/installed by apt.
+#
+# Add the prohibited binaries your policy forbids. Examples below.
+# -----------------------------------------------------------------------------
+
+# Block common data-exfiltration / hacking tools even though apt-installed:
+deny_audit perm=execute all : path=/usr/bin/nc
+deny_audit perm=execute all : path=/usr/bin/ncat
+deny_audit perm=execute all : path=/usr/bin/nmap
+deny_audit perm=execute all : path=/usr/bin/telnet
+deny_audit perm=execute all : path=/usr/bin/tcpdump
+
+# Block a peer-to-peer / unauthorised client by name:
+deny_audit perm=execute all : path=/usr/bin/transmission-gtk
+
+# Block anything a normal user drops into their home or /tmp (never trusted):
+deny_audit perm=execute all : dir=/tmp/
+deny_audit perm=execute all : dir=/home/
+deny_audit perm=execute all : dir=/dev/shm/
+
+# deny_audit logs to the audit/syslog so blocked launches appear in reports.

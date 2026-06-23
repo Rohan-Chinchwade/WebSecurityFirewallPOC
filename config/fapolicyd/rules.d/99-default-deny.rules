@@ -1,0 +1,8 @@
+# 99-default-deny.rules  ->  /etc/fapolicyd/rules.d/99-default-deny.rules
+# -----------------------------------------------------------------------------
+# The closing rule of the allow-list model: anything not matched above is
+# denied. This is what turns the policy into "deny by default / allow-list only".
+# Keep this file LAST (highest number).
+# -----------------------------------------------------------------------------
+
+deny_audit perm=any all : all

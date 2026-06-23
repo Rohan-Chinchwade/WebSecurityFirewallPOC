@@ -1,0 +1,9 @@
+# timelist  ->  /etc/e2guardian/lists/timelist
+# Time-of-day control. The list is only "active" during the defined window;
+# entries below are permitted ONLY at lunch (Mon-Fri 12:30-13:30).
+# Format:  #time: <days> <HHMM> <HHMM> <comment>
+#time: 12345 1230 1330 lunch-window
+youtube.com
+twitter.com
+x.com
+instagram.com

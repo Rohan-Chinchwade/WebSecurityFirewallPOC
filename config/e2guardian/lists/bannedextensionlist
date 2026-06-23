@@ -1,0 +1,10 @@
+# bannedextensionlist  ->  /etc/e2guardian/lists/bannedextensionlist
+# Block downloads by file extension.
+.exe
+.scr
+.bat
+.cmd
+.msi
+.vbs
+.ps1
+.torrent

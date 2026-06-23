@@ -1,0 +1,26 @@
+# 50-allowlist.rules  ->  /etc/fapolicyd/rules.d/50-allowlist.rules
+# -----------------------------------------------------------------------------
+# Application Control - ALLOW-LIST model.
+# Requirement: "block all applications other than those included in Allow-Lists".
+#
+# fapolicyd evaluates rules top-to-bottom; FIRST MATCH WINS. The deny-list file
+# (60-denylist.rules) is numbered higher so it is read AFTER this file -- but
+# because explicit denies must beat the broad allow, keep explicit denies in a
+# LOWER-numbered file in production. For POC clarity we document both here.
+#
+# trust=1  -> file is present in the fapolicyd trust database
+#             (built from the package manager + /etc/fapolicyd/fapolicyd.trust)
+# -----------------------------------------------------------------------------
+
+# 1) Allow the language interpreters / loaders only when the file is trusted.
+allow perm=any uid=0 : all
+allow perm=open exe=/usr/lib/systemd/systemd : all
+
+# 2) Core allow-list: any binary or library that is in the trust DB may run.
+#    Everything shipped by apt is trusted automatically.
+allow perm=execute trust=1 all : all
+allow perm=open    trust=1 all : all
+
+# 3) Explicitly trust extra in-house apps not installed via apt.
+#    (Their hashes are registered in /etc/fapolicyd/fapolicyd.trust)
+allow perm=execute trust=1 all : ftype=application/x-executable

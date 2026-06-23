@@ -1,0 +1,19 @@
+# fapolicyd.conf.snippet
+# Merge these keys into /etc/fapolicyd/fapolicyd.conf
+# -----------------------------------------------------------------------------
+# permissive = 1  -> TEST MODE. Policy is evaluated and violations are LOGGED
+#                    but NOT enforced. Use this to gather a report of which
+#                    applications WOULD have been blocked, before going live.
+# permissive = 0  -> ENFORCE MODE.
+permissive = 1
+
+# Ubuntu/Debian have no rpmdb, so use the file trust backend.
+trust = file
+
+# Log every decision detail so the test-mode report is complete.
+syslog_format = rule,dec,perm,auid,pid,exe,:,path,ftype,trust
+do_stat_report = 1
+detailed_report = 1
+
+# nice = 14 keeps the daemon from starving the system (see upstream issue #305).
+nice_val = 14

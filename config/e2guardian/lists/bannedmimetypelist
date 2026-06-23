@@ -1,0 +1,10 @@
+# bannedmimetypelist  ->  /etc/e2guardian/lists/bannedmimetypelist
+# Content-type filtering (requirement: block by content type).
+application/x-msdownload
+application/x-msdos-program
+application/x-executable
+application/x-dosexec
+application/vnd.microsoft.portable-executable
+application/x-sh
+audio/mpeg
+video/x-flv
